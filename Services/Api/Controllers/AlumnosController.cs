@@ -41,9 +41,21 @@ public async Task<IActionResult> ActualizarFoto(long numControl)
             return NotFound($"No existe un alumno con numero de control {numControl}");
         }
 
-// Revisar el content type
+        // Revisar el content type
+        if(!this.Request.HasFormContentType)
+        {
+            return BadRequest("Debe proporcionar Form content type");
+        }
 
-// Revisar que exista un archivo 
+        // Revisar que exista un archivo 
+        if(this.Request.Form.Files.Count == 0)
+        {
+            return BadRequest("Debe proporcionar el archivo de imagen");
+        }
+
+        // Validar que el archivo sea una imagen
+
+        // Almacenar el archivo 
         // Actualizar la foto del alumno
         await this.repository.ActualizarFoto(numControl, "mi-foto-2.png");
 
