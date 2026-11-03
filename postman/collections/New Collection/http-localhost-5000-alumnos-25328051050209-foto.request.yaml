@@ -1,0 +1,6 @@
+$kind: http-request
+name: " http://localhost:5000/alumnos/25328051050209/foto"
+description: ""
+url: " http://localhost:5000/alumnos/25328051050209/foto"
+method: GET
+order: 1000
