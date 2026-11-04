@@ -89,8 +89,6 @@ public async Task<IActionResult> ActualizarFoto(long numControl)
 
         return NoContent();   
     }
-
-
 [HttpDelete("{numControl:long}/foto")]
     public async Task<IActionResult> EliminarFoto(long numControl)
     {
