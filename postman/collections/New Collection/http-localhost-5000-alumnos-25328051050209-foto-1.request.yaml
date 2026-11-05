@@ -1,0 +1,15 @@
+$kind: http-request
+name: " http://localhost:5000/alumnos/25328051050209/foto"
+description: ""
+url: " http://localhost:5000/alumnos/25328051050209/foto"
+method: DELETE
+body:
+  type: formdata
+  content:
+    - type: file
+      key: archivo
+      src:
+        - postman-cloud:///1f1d85e2-1227-4db0-b611-666d1d369072
+      description: ""
+      disabled: false
+order: 2000

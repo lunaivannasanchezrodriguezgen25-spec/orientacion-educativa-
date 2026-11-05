@@ -34,6 +34,12 @@ function DatosAlumnoViewModel()
             self.carrera(alumno.Carrera);
             self.semestre(alumno.Semestre);
             self.grupo(alumno.Grupo);
+            if(alumno.Foto){
+                self.fotografia(alumno.Foto);
+            }
+            else{
+                self.fotografia("/imagenes/alumno.jpg");
+            }
         }
     }
 }

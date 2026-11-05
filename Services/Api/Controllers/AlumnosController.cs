@@ -70,7 +70,6 @@ public async Task<IActionResult> ActualizarFoto(long numControl)
         {
             return BadRequest("Debe proporcionar el archivo de imagen");
         }
-
         // Validar que el archivo sea una imagen
         var archivo = this.Request.Form.Files.First();
         var contentType = archivo.ContentType;
@@ -79,15 +78,13 @@ public async Task<IActionResult> ActualizarFoto(long numControl)
             return BadRequest("Debe proporcionar un archivo de imagen");
         }
         // Almacenar el archivo 
-    
         string extensionArchivo = System.IO.Path.GetExtension(archivo.FileName);
-
         using var fs = new FileStream($"wwwroot/fotos/alumnos/{numControl}{extensionArchivo}", FileMode.OpenOrCreate); 
         var stream = archivo.OpenReadStream();
         stream.CopyTo(fs);       // Actualizar la foto del alumno
         await this.repository.ActualizarFoto(numControl, $"{numControl}{extensionArchivo}");
 
-        return NoContent();   
+        return Ok(FOTOS_ALUMNOS + $"{numControl}{extensionArchivo}");   
     }
 [HttpDelete("{numControl:long}/foto")]
     public async Task<IActionResult> EliminarFoto(long numControl)
