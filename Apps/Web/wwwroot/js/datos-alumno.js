@@ -1,9 +1,6 @@
 window.addEventListener("DOMContentLoaded", ()=>{
-
-    const vm = new DatosAlumnoViewModel();
-
-    ko.applyBindings(vm);
-
+const vm = new DatosAlumnoViewModel();
+ko.applyBindings(vm);
     vm.init();
 
 });
@@ -11,8 +8,10 @@ window.addEventListener("DOMContentLoaded", ()=>{
 function DatosAlumnoViewModel()
 {
     const self = this;
+
     const hidNumControl = document.getElementById("hidNumControl");
     const archivo = document.getElementById("archivo");
+
     this.numControl = ko.observable(hidNumControl.value);
     this.nombre = ko.observable();
     this.carrera = ko.observable();
@@ -20,10 +19,11 @@ function DatosAlumnoViewModel()
     this.grupo = ko.observable();
     this.generacion = ko.observable();
     this.fotografia = ko.observable();
+
     this.init = () => {
         obtenerAlumno();
-    
-    archivo.addEventListener("change", self.cambiarFoto);
+
+        archivo.addEventListener("change", self.cambiarFoto);
     };
 
     this.eliminarFoto = async () => {
@@ -31,7 +31,7 @@ function DatosAlumnoViewModel()
         const resp = await fetch(url, {
             method: "DELETE",
         });
-    };
+    
     if (resp.ok) {
         self.fotografia("");
         self.fotografia("/imagenes/alumno.jpg");
@@ -45,17 +45,27 @@ function DatosAlumnoViewModel()
         if(!archivo.value){
             return;
         }
-
+    
         const data = new FormData();
         data.append("archivo", archivo.files[0]);
 
-    const url = "http://localhost:5000/alumnos/" + self.numControl() + "/foto"
+    const url = "http://localhost:5000/alumnos/" + self.numControl() + "/foto";
     const resp = await fetch(url, {
         method: "PATCH",
         body: data
     });
+    
+        if(resp.ok){
+            const urlFoto = await resp.text();
+            const t = new Date().getTime();
+            self.fotografia(urlFoto + "?t=" + t);
+            archivo.value = "";
 
-        if(resp.ok) =>{
+        }
+    }
+        const obtenerAlumno = async () => {
+            const resp = await fetch("http://localhost:5000/alumnos/" + self.numControl());
+            if(resp.ok){
             const alumno = await resp.json();
             console.log("alumno", alumno);
             const generacionFin = alumno.Generacion + 3;
@@ -71,5 +81,5 @@ function DatosAlumnoViewModel()
                 self.fotografia("/imagenes/alumno.jpg");
             }
         }
+        }
     }
-}

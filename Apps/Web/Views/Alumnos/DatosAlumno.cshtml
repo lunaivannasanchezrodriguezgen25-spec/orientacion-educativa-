@@ -2,7 +2,7 @@
     string numControl = "";
     if(ViewData["NumControl"] != null)
     {
-        numControl = ViewData["NumControl"].ToString();
+        numControl = ViewData["NumControl"] ?.ToString() ?? "";
     }
 }
 
@@ -89,7 +89,7 @@
         <button data-bind="click: abrirSelectorFoto">Cambiar fotografía</button>
         <button data-bind="click: eliminarFoto">Eliminar fotografía</button>
     </div>
-    <input type="file" id="archivo"/>
+    <input type="file" id="archivo" class="d-none"/>
 
             <!--fin chatgpt-->
         </div>
