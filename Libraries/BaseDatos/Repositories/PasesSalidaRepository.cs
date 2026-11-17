@@ -1,0 +1,53 @@
+using BaseDatos.Documents;
+using Microsoft.Extensions.Options;
+using MongoDB.Bson;
+using MongoDB.Driver;
+
+namespace BaseDatos.Repositories;
+
+    public class PaseSalidaRepository : Repository
+    {
+    /*
+     a) Insertar un pase de salida
+     b) Modificar un pase de salida
+    c) Eliminar un pase de salida
+    d) Consultar un pase de Salida
+    e) Consultar los pases de un alumno
+    */
+     private readonly IMongoCollection<PaseSalida> pases;
+    public PaseSalidaRepository(MongoClient client, IOptions<MongoDbSettings> options) : base(client, options)
+    {
+         var db = client.GetDatabase(options.Value.DatabaseName);
+        this.pases = db.GetCollection<PaseSalida>("pases-salida");
+    }
+
+public async Task InsertarPase(PaseSalida item)
+    {
+        await this.pases.InsertOneAsync(item);
+
+    }
+
+        public async Task ModificarPase(PaseSalida item)
+    {
+         await this.pases.UpdateOneAsync(
+        x => x.Id == item.Id,
+        Builders<PaseSalida>.Update
+        .Set(x => x.Fecha, item.Fecha)
+        .Set(x => x.Motivo, item.Motivo)
+        .Set(x => x.NombreTutor, item.NombreTutor)
+        .Set(x => x.Parentesco, item.Parentesco)
+        .Set(x => x.Telefono, item.Telefono)
+        .Set(x => x.Comentarios, item.Comentarios)
+        );
+    }
+        public async Task EliminarPase(ObjectId id)
+    {
+        await this.pases.DeleteOneAsync(x => x.Id == id);
+    }
+
+      public async Task ObtenerPase(ObjectId id)
+    {
+       var respuesta = await this.pases.FindAsync(x => x.Id == id);
+       var pase = await respuesta.FirstOrDefaultAsync();
+    }
+ }
