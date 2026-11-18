@@ -15,7 +15,7 @@ namespace BaseDatos.Repositories;
     e) Consultar los pases de un alumno
     */
      private readonly IMongoCollection<PaseSalida> pases;
-    public PaseSalidaRepository(MongoClient client, IOptions<MongoDbSettings> options) : base(client, options)
+    public PaseSalidaRepository(IMongoClient client, IOptions<MongoDbSettings> options) : base(client, options)
     {
          var db = client.GetDatabase(options.Value.DatabaseName);
         this.pases = db.GetCollection<PaseSalida>("pases-salida");
@@ -45,9 +45,18 @@ public async Task InsertarPase(PaseSalida item)
         await this.pases.DeleteOneAsync(x => x.Id == id);
     }
 
-      public async Task ObtenerPase(ObjectId id)
+      public async Task<PaseSalida> Consultar(ObjectId id)
     {
        var respuesta = await this.pases.FindAsync(x => x.Id == id);
        var pase = await respuesta.FirstOrDefaultAsync();
+       return pase;
     }
+
+    public async Task<List<PaseSalida>> ListarPasesAlumno(long numControl)
+    {
+      var respuesta = await this.pases.FindAsync(x => x.NumControl == numControl);
+       var pases = await respuesta.ToListAsync();
+       return pases;  
+    }
+
  }
