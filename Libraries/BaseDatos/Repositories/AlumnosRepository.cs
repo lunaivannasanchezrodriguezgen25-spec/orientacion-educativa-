@@ -29,15 +29,15 @@ public class AlumnosRepository : Repository
 
     public async Task ActualizarFoto(long numControl, string nombreArchivo)
     {
-    this.alumnos.UpdateOneAsync(
-        x => x.NumControl == numControl,
-        Builders<Alumno>.Update.Set(x => x.Foto, nombreArchivo));
+        await this.alumnos.UpdateOneAsync(
+            x => x.NumControl == numControl,
+            Builders<Alumno>.Update.Set(x => x.Foto, nombreArchivo));
     }
 
- public async Task EliminarFoto(long numControl)
+    public async Task EliminarFoto(long numControl)
     {
-    this.alumnos.UpdateOneAsync(
-        x => x.NumControl == numControl,
-        Builders<Alumno>.Update.Set(x => x.Foto, null));
+        await this.alumnos.UpdateOneAsync(
+            x => x.NumControl == numControl,
+            Builders<Alumno>.Update.Set(x => x.Foto, null));
     }
 }

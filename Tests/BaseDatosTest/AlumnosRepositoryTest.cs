@@ -9,7 +9,7 @@ namespace BaseDatosTest;
 
 public class AlumnosRepositoryTest
 {
-    private IServiceProvider serviceProvider;
+    private IServiceProvider serviceProvider = null!;
 
     [SetUp]
     public void Setup()

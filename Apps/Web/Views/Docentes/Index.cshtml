@@ -1,0 +1,31 @@
+@{
+    ViewData["Title"] = "Docentes";
+}
+
+@section Scripts {
+    <script src="~/js/docentes.js" asp-append-version="true"></script>
+}
+
+<h1>Docentes</h1>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nombre Completo</th>
+            <th>Materia</th>
+            <th>Turno</th>
+        </tr>
+    </thead>
+    <tbody data-bind="if: registros().length === 0">
+        <tr>
+            <td colspan="3">No hay registros para mostrar</td>
+        </tr>
+    </tbody>
+    <tbody data-bind="foreach: registros">
+        <tr>
+            <td data-bind="text: NombreCompleto"></td>
+            <td data-bind="text: Materia"></td>
+            <td data-bind="text: Turno"></td>
+        </tr>
+    </tbody>
+</table>

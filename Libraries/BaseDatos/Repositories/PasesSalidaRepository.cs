@@ -40,6 +40,20 @@ public async Task InsertarPase(PaseSalida item)
         .Set(x => x.Comentarios, item.Comentarios)
         );
     }
+
+        public async Task ModificarPase(PaseSalidaModificar item)
+    {
+         await this.pases.UpdateOneAsync(
+        x => x.Id == item.Id,
+        Builders<PaseSalida>.Update
+        .Set(x => x.Fecha, item.Fecha)
+        .Set(x => x.Motivo, item.Motivo)
+        .Set(x => x.NombreTutor, item.NombreTutor)
+        .Set(x => x.Parentesco, item.Parentesco)
+        .Set(x => x.Telefono, item.Telefono)
+        .Set(x => x.Comentarios, item.Comentarios)
+        );
+    }
         public async Task EliminarPase(ObjectId id)
     {
         await this.pases.DeleteOneAsync(x => x.Id == id);
